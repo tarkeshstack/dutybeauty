@@ -1341,6 +1341,39 @@ div.av:hover{transform:none;box-shadow:var(--shadow);border-color:var(--line)}
 .kwe ul{margin:6px 0 0;padding:0;list-style:none;display:grid;gap:8px}
 .kwe li{background:#F3F6FD;border-left:4px solid var(--accent);border-radius:10px;padding:10px 14px;font-size:1rem;line-height:1.45;color:var(--ink)}
 .kwcnt{font:600 .85rem var(--f-body);color:var(--mut)}
+
+/* ===== talk it out tab ===== */
+.tabs.top{grid-template-columns:repeat(6,1fr)!important}
+.tabs.top .tb{font-size:.62rem}
+.tabs.top .tb span{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;line-height:1.05;text-align:center;max-width:100%;word-break:keep-all}
+@media (min-width:761px){.tabs.top .tb{font-size:.78rem}}
+.tb[data-tab="talk"]{--tc:#0A6C74}
+.s-talk .thi{background:#0A6C74}.s-talk .thb{background:linear-gradient(135deg,#fff 10%,#D6EEF0 150%)}
+.tkint{display:grid;gap:6px;margin:6px 0 4px}.tkint h3{margin:0;font:800 1.45rem/1.15 var(--f-head);color:var(--navy)}.tkint p{margin:0;color:var(--mut);max-width:58ch;line-height:1.5}
+.tkey{font:700 .72rem var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:#0A6C74}
+.tkq{margin-top:18px}.tkqt{display:flex;align-items:center;gap:10px;font:700 1.08rem var(--f-head);color:var(--navy);margin-bottom:10px}
+.tkqt i{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#0A6C74;color:#fff;font:700 .8rem var(--f-body);font-style:normal}
+.tkqt small{font:600 .68rem var(--f-body);text-transform:uppercase;letter-spacing:.07em;color:var(--mut);margin-left:2px}
+.tkcards{display:grid;grid-template-columns:1fr;gap:8px}
+@media (min-width:761px){.tkcards{grid-template-columns:repeat(2,1fr)}}@media (min-width:1100px){.tkcards{grid-template-columns:repeat(3,1fr)}}
+.tkcards button{display:flex;gap:12px;align-items:flex-start;text-align:left;background:#fff;border:1px solid var(--line);border-radius:14px;padding:13px 14px;min-height:56px;cursor:pointer;font:600 .96rem/1.3 var(--f-body);color:var(--navy);transition:border-color .15s,background .15s,transform .15s}
+.tkcards button span{flex:none;font:700 .72rem var(--f-body);color:var(--mut);padding-top:3px}
+.tkcards button:hover{border-color:#0A6C74;transform:translateY(-1px)}
+.tkcards button[aria-pressed=true]{border-color:#0A6C74;background:#D6EEF0;box-shadow:inset 0 0 0 1px #0A6C74}
+.tkpills{display:flex;flex-wrap:wrap;gap:8px}
+.tkpills button,.tkseg button{border:1px solid var(--line);background:#fff;color:var(--navy);border-radius:99px;padding:9px 16px;min-height:42px;cursor:pointer;font:600 .9rem var(--f-body)}
+.tkpills button[aria-pressed=true],.tkseg button[aria-pressed=true]{background:#0A6C74;border-color:#0A6C74;color:#fff}
+.tkseg{display:flex;flex-wrap:wrap;gap:8px}
+.tkres{margin-top:22px;background:#fff;border:1px solid var(--line);border-left:5px solid #0A6C74;border-radius:16px;padding:18px;display:grid;gap:18px;box-shadow:var(--shadow);scroll-margin-top:150px}
+.tkack{background:#D6EEF0;border-radius:12px;padding:12px 14px;display:grid;gap:6px;color:#0B3B40}.tkack p{margin:0;line-height:1.5}
+.tkblk{display:grid;gap:6px}.tkblk p{margin:0;line-height:1.55}
+.tkol{margin:2px 0 0;padding-left:1.3em;display:grid;gap:6px;line-height:1.5}
+.tks{width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font:500 1rem/1.5 var(--f-body);color:var(--ink);background:#F7FAFA;resize:vertical;min-height:100px}
+.tks:focus{outline:none;border-color:#0A6C74;box-shadow:0 0 0 4px #D6EEF0}
+.tkbr{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.tkh{font-size:.82rem;color:var(--mut)}
+.tkfine{margin:16px 0 0;font-size:.85rem;color:var(--mut);line-height:1.5;max-width:70ch}.tkfine b{color:var(--navy)}
+.tkint,.tkq,.tkres,.tkfine{grid-column:1/-1}
+@media (prefers-reduced-motion:reduce){.tkcards button{transition:none}.tkcards button:hover{transform:none}}
 </style></head><body>
 <header class="appbar"><div class="wrap hdr">
   <span></span>
@@ -1829,10 +1862,10 @@ const TIC={
  tip:P('<path d="M12 3l1.9 4.8L19 9l-4 3.3 1.3 5.2L12 14.7 7.7 17.5 9 12.3 5 9l5.1-1.2z"/>')
 };
 const SHORT={join:'People',work:'Work',talk:'Talk',money:'Pay',tech:'Tech',grow:'Grow'};
-const RAIL=[['do','Do these'],['avoid','Avoid these'],['know','Know these'],['ready','Ready to use'],['tips','Career tips']];
-const SEC={do:{n:'Do these',b:'Step-by-step guides for the things you will actually do',c:2},avoid:{n:'Avoid these',b:'Common slips in the first year, and what to do instead',c:6},know:{n:'Know these',b:'The words you will hear at work, in plain English',c:1},ready:{n:'Ready to use',b:'Chat and email messages you can edit and copy',c:3},tips:{n:'Career tips',b:'Pay, reviews, growth and getting noticed',c:4}};
+const RAIL=[['do','Do these'],['avoid','Avoid these'],['know','Know these'],['ready','Ready to use'],['talk','Talk it out'],['tips','Career tips']];
+const SEC={do:{n:'Do these',b:'Step-by-step guides for the things you will actually do',c:2},avoid:{n:'Avoid these',b:'Common slips in the first year, and what to do instead',c:6},know:{n:'Know these',b:'The words you will hear at work, in plain English',c:1},ready:{n:'Ready to use',b:'Chat and email messages you can edit and copy',c:3},talk:{n:'Talk it out',b:'Tell us what is going on. Get what to say, how to say it, and when.',c:5},tips:{n:'Career tips',b:'Pay, reviews, growth and getting noticed',c:4}};
 let kf='all';
-IC.do=P('<circle cx="12" cy="12" r="8.5"/><path d="M8.3 12.3l2.5 2.5 5-5.3"/>');IC.avoid=P('<circle cx="12" cy="12" r="8.5"/><path d="M9 9l6 6M15 9l-6 6"/>');IC.know=P('<path d="M12 6.5C10.2 5.2 7.6 4.8 4.5 5v13c3.1-.2 5.7.2 7.5 1.5 1.8-1.3 4.4-1.7 7.5-1.5V5c-3.1-.2-5.7.2-7.5 1.5z"/><path d="M12 6.5v13"/>');IC.ready=P('<path d="M20.5 4L3.5 11l7.7 3.4L14.6 22z"/><path d="M20.5 4l-9.3 10.4"/>');IC.tips=IC.grow;
+IC.do=P('<circle cx="12" cy="12" r="8.5"/><path d="M8.3 12.3l2.5 2.5 5-5.3"/>');IC.avoid=P('<circle cx="12" cy="12" r="8.5"/><path d="M9 9l6 6M15 9l-6 6"/>');IC.know=P('<path d="M12 6.5C10.2 5.2 7.6 4.8 4.5 5v13c3.1-.2 5.7.2 7.5 1.5 1.8-1.3 4.4-1.7 7.5-1.5V5c-3.1-.2-5.7.2-7.5 1.5z"/><path d="M12 6.5v13"/>');IC.ready=P('<path d="M20.5 4L3.5 11l7.7 3.4L14.6 22z"/><path d="M20.5 4l-9.3 10.4"/>');IC.tips=IC.grow;IC.talk=P('<path d="M4.5 5.5h15a1.5 1.5 0 0 1 1.5 1.5v8a1.5 1.5 0 0 1-1.5 1.5H11l-4.5 3.500v-3.500H4.5A1.5 1.5 0 0 1 3 15V7a1.5 1.5 0 0 1 1.5-1.5z"/><path d="M8 10h8M8 13h5"/>');
 let tab='home',cur='home';
 const kindOf=id=>id==='home'?'home':SEC[id]?'sec':TOPIC[id]?'browse':id;
 const MENU=P('<path d="M4 7h16M4 12h16M4 17h16"/>');
@@ -2168,6 +2201,34 @@ function msgEditor(it,i){const t=it.raw,k=it.key,em=splitMail(msgText(t,'email')
 function fitMsgs(){document.querySelectorAll('.mta').forEach(a=>{if(!a.offsetParent)return;a.style.height='auto';a.style.height=(a.scrollHeight+4)+'px'})}
 RENDER.message=it=>`<p class="note">Type straight into the message. Replace anything in [brackets], then copy.</p>`+msgEditor(it,0);
 POST.message=()=>fitMsgs();
+const TK=[{"t": "Stakeholders do not follow my updates", "emp": "That is frustrating. Putting effort into updates that nobody acts on feels like talking into a void.", "why": "Updates describe the work. Readers need the impact.", "steps": ["Lead with impact: cost, risk or a date.", "Offer two options and recommend one.", "End with the decision you need and by when."], "script": "Impact: [what users or the business will feel].\nOptions: A) [option] B) [option].\nI recommend [A] because [reason].\nI need a decision by [date]."}, {"t": "My code review comments cause friction", "emp": "Feedback that lands badly is hard on both sides. You clearly care about the code and the person.", "why": "Written comments lose tone, and short comments read as orders.", "steps": ["Label the comment so its weight is clear.", "Give the reason, not just the change.", "Ask or offer an option.", "If a thread passes three rounds, switch to a call."], "script": "suggestion (non-blocking): [what you observed].\n[Why it matters.]\nWhat do you think about [option]?"}, {"t": "Postmortems turn into blame", "emp": "Blame is exhausting. Wanting a postmortem that actually helps says a lot about you.", "why": "People protect themselves when a review feels like a verdict.", "steps": ["State the blameless norm before the timeline.", "Replace \"who\" questions with \"how\" questions.", "Make every action item change the system: a gate, alert or default.", "Ask someone who was not involved to facilitate."], "script": "What conditions made that decision look reasonable at the time?\nWhat would we have needed to know to act differently?"}, {"t": "A new request landed on a full plate", "emp": "A full plate and one more thing on top. That feeling of being stretched is real.", "why": "A flat no sounds like refusal. A cost with options sounds like planning.", "steps": ["State the cost in days.", "Offer a full option and a smaller option.", "Ask the requester to choose.", "Set a decision date."], "script": "Doing [request] now means [work] slips [time].\nA) Do it now and accept the delay.\nB) [smaller option].\nWhich matters more? I need an answer by [date]."}, {"t": "I feel invisible or doubt my work", "emp": "Doubting yourself is more common than anyone admits, including among people who look sure. Thank you for saying it.", "why": "Wins fade from memory fast, and doubt fills the gap.", "steps": ["Log one win a week with who it helped.", "Group entries by type before a review.", "Share the summary in a 1:1."], "script": "Since [date] I have shipped [list] and helped [list].\nI would like to talk about [next goal]."}, {"t": "Too many meetings and no focus time", "emp": "Protecting your focus is not selfish. Meeting overload quietly drains good people.", "why": "Meetings are the default when nobody picks a channel.", "steps": ["Ask the five questions before you accept: why, who, how long, what output, can it be written?", "Default to a written update with a reply-by date.", "Call only if replies disagree."], "script": "Could we cover this in writing first?\nI will post options by [time] and we can call if we still disagree."}, {"t": "I just became a team lead", "emp": "Congratulations, and also, wow. Nobody hands you a manual for this jump. It is normal to feel unsure.", "why": "The skills that earned the promotion are not the ones the job needs.", "steps": ["Run weekly 1:1s on the other person's agenda.", "Ask for feedback on yourself early.", "Delegate whole outcomes, not tasks.", "Stop reviewing every line."], "script": "What is one thing I could do differently that would make your work easier?"}, {"t": "I am not sure how I come across", "emp": "Wondering how you come across takes self-awareness. That is already half the work.", "why": "Most people judge their own intent, and others judge what they hear.", "steps": ["Pick one habit to try this week, such as leading with the answer.", "Ask one colleague what landed.", "Repeat monthly."], "script": "I am working on how I explain things.\nWhat was clear in my last update, and where did I lose you?"}, {"t": "I disagree with a senior engineer's decision", "emp": "Disagreeing with someone senior takes nerve. Let us find a way that is firm and respectful.", "why": "Disagreement sounds like criticism when it ignores the shared goal.", "steps": ["Restate their goal.", "Name the risk and your evidence.", "Propose a small test.", "Agree how the decision gets made, then commit."], "script": "I want to check I understand: we are choosing [X] to get [goal].\nI am concerned about [risk] because [evidence].\nCould we try [small test] before we commit?"}, {"t": "My status updates get ignored", "emp": "Feeling unheard is draining, especially when you did the work. We can fix how it lands.", "why": "The point is buried and the ask is unclear.", "steps": ["Put the status in the first line.", "Keep it to five sentences.", "Make the ask stand out.", "Name a reply-by date."], "script": "Status: [on track / at risk / blocked].\nDone: [item]. Next: [item].\nNeed from you: [ask] by [date]."}, {"t": "I am stuck but afraid to ask for help", "emp": "Asking for help can feel risky. Being stuck is not failure, and you are not the first.", "why": "Vague questions feel risky. Specific ones show you have done the work.", "steps": ["Set a time limit for trying alone.", "Write what you tried.", "Ask one specific question.", "Add the answer to the docs."], "script": "I am working on [problem]. I tried [A] and [B].\nI expected [C] but I see [D].\nCan you point me to what I am missing?"}, {"t": "I have to deliver bad news", "emp": "Delivering bad news is one of the hardest parts of the job. Wanting to do it well is a good sign.", "why": "Silence makes bad news worse. Plain facts and a next step calm people.", "steps": ["Say it early and plainly.", "State the impact and what you are doing.", "Give the time of the next update.", "List what is not yet known."], "script": "Heads up: [what happened].\nImpact: [who or what].\nWe are [action].\nNext update at [time]. Not yet known: [item]."}, {"t": "I want to ask for a promotion or raise", "emp": "Asking for what you are worth is hard. It deserves a plan, and you deserve to be heard.", "why": "Managers decide on evidence they can repeat to others.", "steps": ["Collect your wins.", "Match them to next-level expectations.", "Ask what is missing.", "Agree a check-in date."], "script": "I would like to work toward [level].\nHere is what I have delivered: [list].\nWhat would you need to see to support that, and when can we check in?"}],TKW=[["My peers", "Peers shape your days more than almost anyone, so this matters."], ["My manager", "Your manager has a big say in your work life, so tread carefully and kindly."], ["A senior colleague", "Senior people can feel intimidating. You can still be heard."], ["The people I lead", "Leading people means their problems also become yours. That is a lot."], ["A stakeholder or client", "External pressure is tough. Clear words help here."], ["Another team", "Working across teams means unclear lines. That is a frequent source of friction."], ["Not sure", "Not sure is a fine answer. Plenty of situations are murky."]],TKF=[["First time", "Early is a good time. A small move now can stop this from growing."], ["Has happened before", "Then you already know it matters. We will aim for a different outcome this time."], ["Keeps recurring", "Patterns are tiring. You are not imagining it, and patterns can change."]];
+let tk={n:-1,w:-1,f:-1},tkd='';
+function talkHTML(){
+  const s=TK[tk.n],w=TKW[tk.w],f=TKF[tk.f];
+  const top=`<div class="tkint"><h3>Hey, what is going on? Let us sort it out.</h3><p>Pick what fits. You get what to say, how to say it, and when. Nothing you pick is saved or sent anywhere.</p></div>`;
+  const q=(n,t,opt)=>`<div class="tkq"><b class="tkqt"><i>${n}</i>${t}${opt?'<small>optional</small>':''}</b>`;
+  let body=q(1,'What is on your mind?')+`<div class="tkcards">${TK.map((x,i)=>`<button type="button" data-tk="n${i}" aria-pressed="${i===tk.n}"><span>${String(i+1).padStart(2,'0')}</span>${esc(x.t)}</button>`).join('')}</div></div>`;
+  body+=q(2,'Who is it with?',1)+`<div class="tkpills">${TKW.map((x,i)=>`<button type="button" data-tk="w${i}" aria-pressed="${i===tk.w}">${esc(x[0])}</button>`).join('')}</div></div>`;
+  body+=q(3,'How long has it been going on?',1)+`<div class="tkseg">${TKF.map((x,i)=>`<button type="button" data-tk="f${i}" aria-pressed="${i===tk.f}">${esc(x[0])}</button>`).join('')}</div></div>`;
+  if(s){
+    const ack=[s.emp,w&&w[1],f&&f[1]].filter(Boolean).map(x=>`<p>${esc(x)}</p>`).join('');
+    body+=`<div class="tkres" id="tkres"><div class="tkack">${ack}</div>
+    <div class="tkblk"><span class="tkey">What is likely going on</span><p>${esc(s.why)}</p></div>
+    <div class="tkblk"><span class="tkey">Do this</span><ol class="tkol">${s.steps.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></div>
+    ${tk.f===2?`<div class="tkblk"><span class="tkey">Because this keeps recurring</span><p>Name the pattern once, calmly, in a 1:1: what keeps happening, what it costs, and what you would like instead. Then agree a check-in date.</p></div>`:''}
+    <div class="tkblk"><span class="tkey">Say it</span><textarea class="tks" id="tks" rows="4" aria-label="What to say, editable">${esc(tkd||s.script)}</textarea><div class="tkbr"><button type="button" class="btn sm" data-tkcopy>Copy</button><button type="button" class="btn sm ghost" data-tkreset>Reset</button><span class="tkh">Replace anything in [brackets], then say it or send it.</span></div></div>
+    <div class="tkblk"><span class="tkey">Practise it</span><ol class="tkol">${[ 'Say the lines above out loud three times, so they sound like you.','Write your first sentence on a sticky note and keep it in view.','Choose a time in the next two days and put it in your calendar.','Afterwards, note what worked and what you would change.'].map(x=>`<li>${x}</li>`).join('')}</ol></div></div>
+    <p class="tkfine"><b>Coaching, not therapy.</b> This is practical guidance for work conversations. If you face harassment, threats or severe distress, speak to HR, someone you trust, or a professional.</p>`;
+  }else body+=`<p class="tkfine">Choose what is on your mind to get your plan.</p>`;
+  return [top,body];
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-tk]');
+  if(b){const k=b.dataset.tk[0],i=+b.dataset.tk.slice(1);if(k==='n'){if(tk.n!==i){tkd='';tk.n=i}else tk.n=-1}else tk[k]=tk[k]===i?-1:i;renderSec();if(k==='n'&&tk.n>-1){const r=document.getElementById('tkres');if(r)r.scrollIntoView({behavior:'smooth',block:'start'})}return}
+  const c=e.target.closest('[data-tkcopy]');if(c){const t=document.getElementById('tks');if(t)copyText(t.value,c);return}
+  if(e.target.closest('[data-tkreset]')){tkd='';const t=document.getElementById('tks');if(t){t.value=TK[tk.n].script;t.style.height='auto';t.style.height=(t.scrollHeight+4)+'px'}}
+});
+document.addEventListener('input',e=>{const t=e.target;if(t&&t.id==='tks'){tkd=t.value;t.style.height='auto';t.style.height=(t.scrollHeight+4)+'px'}});
 function renderSec(){
   const s=SEC[tab];if(!s)return;
   $('#htabs').className='vh th t'+s.c+' s-'+tab;$('#htabs').removeAttribute('role');
@@ -2188,10 +2249,12 @@ function renderSec(){
   }else if(tab==='ready'){
     const M=of('message'),C=of('habit').filter(isMsg);
     top=`<div class="gh">Chat and email messages<em>${M.length}</em></div><p class="note" style="margin:8px 0 0">Type straight into any message. Replace anything in [brackets], then copy.</p><div class="mcg">${M.map((it,i)=>msgEditor(it,i)).join('')}</div>`+(C.length?`<div class="gh" style="margin-top:22px">Before you send<em>${C.length}</em></div><div class="avg">${C.map(i=>pair(i.title,i.raw[1],i.raw[2])).join('')}</div>`:'');
+  }else if(tab==='talk'){
+    const r=talkHTML();top=r[0];body=r[1];
   }else{
     const T=of('tip');body=gh('For your career',T.length)+tiles(T);
   }
-  $('#topicTools').innerHTML=top;$('#tbody').innerHTML=body;fitMsgs();
+  $('#topicTools').innerHTML=top;$('#tbody').innerHTML=body;fitMsgs();{const t=document.getElementById('tks');if(t){t.style.height='auto';t.style.height=(t.scrollHeight+4)+'px'}}
 }
 document.addEventListener('click',e=>{
   const k=e.target.closest('[data-kf]');if(k){kf=k.dataset.kf;renderSec();return}
