@@ -271,6 +271,11 @@ body{padding-bottom:30px}
 .v-chk .ck{display:flex;align-items:center;gap:10px;padding:8px 0;font-weight:600;font-size:.92rem;border-bottom:1px solid #eadfd0}
 .v-chk .ck:last-child{border:0}.v-chk em{margin-left:auto;font-style:normal;color:#C9731B;font-weight:800;font-size:.8rem}
 .mvb{border-style:dashed;border-color:#C9731B}
+.exb{margin-top:16px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);border-left:5px solid #fff;border-radius:12px;padding:11px 14px;font-size:1rem;line-height:1.4;max-width:34em;animation:in .5s .4s both}
+.exb small{display:block;font:800 .64rem var(--sans);letter-spacing:.14em;text-transform:uppercase;opacity:.8;margin-bottom:3px}
+@media(min-width:900px){.exb{font-size:1.1rem}}
+.v-note,.v-bars,.v-cal,.v-chk{margin-bottom:12px}.v-sun{width:min(190px,60%)}
+@media(max-height:700px){.ill:not(.big),.v-sun{display:none}.v-note{transform:none;padding:8px 12px}.v-note .r{padding:3px 0}.v-bars{gap:6px}.br{height:26px}.v-cal .rw{min-height:22px}.v-chk .ck{padding:5px 0}.stage{padding-top:56px}}
 footer{color:var(--mut);font-size:.8rem;text-align:center;margin:30px 0 0}
 </style></head><body>
 <div class="wrap">
@@ -336,6 +341,39 @@ level:{t:'Level up',s:'Know what each stage needs',k:'do',items:[
 {t:'Make your 1:1 count',s:'It is your meeting, not only your manager\'s',do:['Send two or three topics beforehand.','Share wins, blockers and one ask.','Ask for feedback on one thing.','Write the actions and follow up next time.'],say:'Three things today: my progress, one blocker, and my growth plan.'}
 ]}
 };
+const EX={
+habits0:["Notebook: 1) finish the client report 2) review Ravi's code 3) book the training slot.","The report needs real thinking, so it goes first. The email replies can wait.","Calendar: 9:30 to 11:00, 'Client report', marked busy.","At 5:30 you tick two tasks. The third moves to tomorrow with a note on what is left."],
+habits1:["Every day 10:00 to 11:30 is your deep-work slot, the time you are sharpest.","Slack on 'Do not disturb', email tab closed, phone face down.","Status: 'Focus till 11:30. Urgent? Call me.'","Check mail at 11:30, 2:00 and 4:30 and reply to everything in one go."],
+habits2:["One folder or app, 'Work notes', with a page per project. Search finds anything in seconds.","Notes: 'Decision: go live on 15th. Owner: Meera. Test data by 10th.'","Learning the deployment? Write each click and command down while you do it.","Post your 'how to raise an access request' page in the team channel."],
+habits3:["Friday: 'Done: report, code review. Open: client call notes, tracker.'","Win: 'Fixed the duplicate-entry bug that annoyed three teams.'","'Next week I will stop taking calls without an agenda.'","Block Tuesday 10 to 12 for the migration task before the week fills up."],
+habits4:["Mar 12: 'Automated the weekly sales report. No more manual copy-paste.'","'Cut report time from 3 hours to 20 minutes. Saved 2 days a month.'","Screenshot the client's 'great job on the demo' message into a 'Wins' folder.","Before the 1:1, copy three wins from the log into your talking points."],
+habits5:["You give yourself 30 minutes on the error. Still stuck at 30? Time to ask.","'I tried clearing the cache and re-running the job. I expected it to pass, but it fails at step 3.'","Not five questions at once. Ask: 'Which date format does the file need?'","Write the answer in your notes, then reply: 'Thanks, that fixed it.'"],
+habits6:["Before saying yes, check: three deadlines already this week. Is there room?","'I cannot do it by Tuesday, but I can do a first version Tuesday and the final on Thursday.'","'Should I pause the dashboard work, or is this more urgent?'","Do not say 'sure' and vanish. If it slips, tell them the same day."],
+habits7:["Your next level needs SQL, so you pick SQL for the next month.","Ask a senior to let you sit in while they fix a real data issue.","At the team huddle: 'Quick tip I learned this week: use window functions for running totals.'","Win log: 'Learned window functions. Rewrote the monthly report query.'"],
+stand0:["'Report is live. It refreshes daily and saves about 3 hours a week.'","'Draft is ready for review. Final will be done by Friday.'","'We shipped on time. I built the data checks.'","'Thanks to Priya for the test data. It saved us a day.'"],
+stand1:["Ask: 'What would make this report a success for you? Speed, accuracy or detail?'","After sending, ask the user: 'Does the file open fine and show what you need?'","'The vendor may be late. I suggest we start with the backup data. Is that OK?'","Two days later: 'Checking that the fix is working for you. Anything else?'"],
+stand2:["'Do you prefer a one-line chat update or a weekly summary email?'","'The test environment is down. I raised a ticket and can use the old one meanwhile.'","Monday: 'Heads up, the testing may slip to Thursday. Here is my plan.'","'What is the one thing you most want the team to deliver this quarter?'"],
+stand3:["'What is one thing I could do better in client calls?'","They say your updates are too long. You answer: 'Thank you.' Not: 'But I had a lot to cover.'","'So you would like a three-line summary at the start. Did I get that right?'","Next update opens with three lines. In the next 1:1: 'I changed my updates as you suggested.'"],
+stand4:["'Good question. I will check and reply by 3 pm.'","Not explaining the process again, send the link: 'This page covers it, step 4 is the one you need.'","'I finished my part early. Want me to take the testing?'","'My review will take another day, so that may delay your task. Sorry for the heads up.'"],
+stand5:["'We cut report time from 3 hours to 20 minutes. That gives the team 2 days a month back.'","Slide 3 shows only the before and after chart. Nothing else on it.","Before: 3 hours. After: 20 minutes. One big number on the slide.","Last slide: 'I need your approval to roll this out to the other team.'"],
+stand6:["Every month, coffee with someone from a different team: finance, sales or support.","Send a colleague a useful article: 'Thought of you after yesterday's discussion.'","A friend moves to another project? Message every few months: 'How is the new team?'","Greet the security guard and the pantry staff by name. People notice."],
+stand7:["A senior who handles escalations calmly is someone worth learning from.","'Could I get twenty minutes to ask how you prepare for client escalations?'","They suggest keeping a daily log. You try it for two weeks.","'I tried your daily log idea. It helped me catch two issues early. Thank you.'"],
+skills0:["'Could you approve the budget by Thursday?' goes first, details come after.","Five lines: ask, reason, detail, detail, deadline. Delete the rest.","Three things to check? Use three bullets, not a long paragraph.","'I need it by Thursday 5 pm to meet the Friday release.'"],
+skills1:["Invite: 'Goal: decide the launch date. Agenda: options, risks, decision. 20 minutes.'","Five people in the room? Invite only the three who decide, and share notes with the rest.","In the notes: 'Decision: launch on 15th. Owner: Asha. Due: 10th.'","At 5 pm the same day, the notes are in everyone's inbox."],
+skills2:["Not 'sales improved', but 'sales grew 12% in the last quarter'.","'Ticket backlog went from 120 to 40 in a month.'","'Source: ticketing system, 1 to 31 March.'","Lead with the top two numbers. Keep the other eighteen in the appendix."],
+skills3:["Ask: 'What is Jira used for in this team: planning or only bug tracking?'","On day one, create one real ticket and move it across the board.","'To create a report: Reports, New, pick template, Save.' Keep these steps.","'What are three shortcuts you wish you had known on day one?'"],
+skills4:["Report task: pull data 2 hrs, clean 3 hrs, build charts 2 hrs, review 1 hr.","Eight hours of work? Say two days, not one, to leave room for review and questions.","'Three days, if the data is ready by Monday.'","Wednesday: 'The data came a day late, so the new date is Friday.' Say it the same day."],
+skills5:["'Who uses this report, and what decision do they make with it?'","Learn the words 'SLA', 'churn' and 'footfall' if that is what your client says.","Read the company newsletter and your client's news every Monday morning.","'This dashboard saves the sales team about 4 hours a week.'"],
+skills6:["Your company allows Copilot but not public chatbots? Use only what is allowed.","Never paste a client's name list, a password or an unreleased number into a chat tool.","Ask AI for a first draft of the meeting summary, then edit it yourself.","AI gives you a statistic. Search for the original source before putting it in a slide."],
+skills7:["'The nightly job fails because the file arrives late.'","'We could wait for the file, move the job to 3 am, or add an alert.'","'I recommend moving it to 3 am. It costs nothing and fixes it.'","'Can I have your OK to change the schedule today?'"],
+level0:["Week 1: ten-minute chats with each teammate. 'What do you work on, and how can I help?'","Write 'how we deploy', 'who approves leave', 'who to ask for access'. Keep it in one page.","Each Friday, finish one small task fully, such as a bug fix or one report.","'What would a great first 90 days look like to you?'"],
+level1:["You said you would fix the bug by Wednesday. It is fixed by Wednesday, with no reminder.","Follow one request from start to finish: intake, build, test, release, support.","'I have finished this early. Can I take something bigger?'","Start today: one line in the log for every task you finished this week."],
+level2:["You become the person people ask about the billing module.","You prepare a short onboarding page and walk two new joiners through it.","You automate the manual daily check and share how much time it saves.","'I would like to grow into a lead role. What do I need to show?'"],
+level3:["Ask HR or your manager for the written level expectations.","Next to each expectation, write one project and one result. 'Led release, zero defects.'","'Where am I short of the next level, and by when should I close it?'","Ask three colleagues you worked with for two lines of feedback each."],
+level4:["On the first day of every quarter, read your log and add anything missing.","Top three: automation saved 2 days a month, zero defects in two releases, trained two new joiners.","'Could you share a line on how our work together went?'","Before leaving: 'My goals for next year are A, B and C. Agreed?'"],
+level5:["Message the day before: 'Topics: my progress, a blocker, my growth plan.'","'Shipped the report. Blocked on data access. I need your help to unblock.'","'What is one thing I should do differently?'","Write 'Action: send Friday summary. Owner: me.' and open with it next 1:1."]};
+Object.keys(EX).forEach(id=>{const k=id.replace(/\d+$/,''),i=+id.slice(k.length);D[k].items[i].ex=EX[id]});
+
 const ORDER=['habits','stand','skills','talk','level'];const NAVO=['home','course'];const NAME={home:'Home',course:'Course',lib:'Playbook'};
 const ICON={course:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z"/>',lib:'<path d="M5 4h10a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h10"/>',home:'<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>',habits:'<path d="M4 12a8 8 0 0 1 13.5-5.8L20 8.5M20 4v4.5h-4.5M20 12a8 8 0 0 1-13.5 5.8L4 15.5M4 20v-4.5h4.5"/>',stand:'<path d="M12 3l2.5 5.4 5.9.7-4.4 4 1.2 5.8L12 16l-5.2 2.9L8 13.1l-4.4-4 5.9-.7z"/>',skills:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2v.1h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/>',talk:'<path d="M4 5h16v11H9l-5 4z"/>',level:'<path d="M3 17l6-6 4 4 8-8M15 7h6v6"/>'};
 const $=s=>document.querySelector(s);
@@ -388,14 +426,14 @@ let watched=wl();const sw=()=>{try{localStorage.setItem('zth:w',JSON.stringify(w
 const LESSONS=MODS.flatMap(([k,mn,mt])=>D[k].items.map((it,i)=>({k,i,id:k+i,it,mn,mt})));
 function scenes(L){const {k,i,it}=L,S=[],tg=D[k].t;
  S.push({kind:'title',tag:tg,big:it.t,small:it.s});
- if(D[k].k==='do'){it.do.forEach((x,n)=>S.push({kind:'step',tag:'Do this',big:x,n:n+1,tot:it.do.length}));
+ if(D[k].k==='do'){it.do.forEach((x,n)=>S.push({kind:'step',tag:'Do this',big:x,n:n+1,tot:it.do.length,ex:(it.ex||[])[n]}));
   if(it.say)S.push({kind:'say',tag:'Try saying',big:it.say});
   S.push({kind:'end',tag:'Your move',big:'Do this today.',small:it.t})}
  else{S.push({kind:'not',tag:'Most people say',big:it.avoid});S.push({kind:'yes',tag:'Say this instead',big:it.say});S.push({kind:'why',tag:'Why it works',big:it.why});
   S.push({kind:'quiz',tag:'Quick check',big:'Which one would you say?',a:it.say,b:it.avoid,flip:(i%2===1)});
   S.push({kind:'end',tag:'Your move',big:'Use this line this week.',small:it.t})}
  return S}
-const dur=s=>s.kind==='quiz'||s.kind==='end'?0:Math.max(3500,2000+(s.big.length+(s.small||'').length)*55);
+const dur=s=>s.kind==='quiz'||s.kind==='end'?0:Math.max(3500,2000+(s.big.length+(s.small||'').length+(s.ex||'').length)*55);
 const fmt=ms=>{const t=Math.round(ms/1000);return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')};
 const lessonLen=L=>fmt(scenes(L).reduce((a,s)=>a+(dur(s)||2500),0));
 function nextUnwatched(){return LESSONS.find(l=>!watched[l.id])||null}
@@ -462,6 +500,7 @@ function showScene(){const o=$('#pl');if(!o||!PL)return;const s=PL.S[PL.n],L=PL.
  const V=VIS[L.id]?VIS[L.id](s):'';
  let c=V||BADGE[s.kind]||ill(L.id,s.kind==='title'||s.kind==='end');
  c+='<div class="tg">'+s.tag+'</div><div class="bg '+(s.big.length>90?'sm':'')+(s.kind==='say'||s.kind==='yes'||s.kind==='not'?' bub':'')+'">'+(s.kind==='say'||s.kind==='yes'||s.kind==='not'?'“'+s.big+'”':s.big)+'</div>'+(s.small?'<div class="sb">'+s.small+'</div>':'');
+ if(s.ex)c+='<div class="exb"><small>For example</small>'+s.ex+'</div>';
  if(s.kind==='step')c+='<div class="dots">'+Array.from({length:s.tot},(_,j)=>'<i class="'+(j<s.n?'on':'')+'"></i>').join('')+'</div>';
  const extras='<div class="wm"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">'+IC2[ILL[L.id]||'star']+'</svg></div><i class="orb o1"></i><i class="orb o2"></i><i class="orb o3"></i>'+(s.kind==='end'?conf():'');
  if(s.kind==='quiz'){const A=[['a',s.a],['b',s.b]];if(s.flip)A.reverse();c+='<div class="qz">'+A.map(x=>'<button data-q="'+x[0]+'">“'+x[1]+'”</button>').join('')+'</div><div class="qr" id="qr"></div>'}
